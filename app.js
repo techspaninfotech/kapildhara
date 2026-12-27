@@ -75,7 +75,7 @@ if($('#grid')){
   current=list[(i+list.length)%list.length]
   $('#photo').src=current.src;$('#photo').alt=current.caption
   $('#caption').textContent=[current.caption,current.date,current.location].filter(Boolean).join(' · ')
-  $('#original-photo').href=current.src
+  if($('#original-photo'))$('#original-photo').href=current.src
   if(!light.open)light.showModal()
  }
  function draw(){
@@ -87,6 +87,7 @@ if($('#grid')){
    const sec=document.createElement('section'),h=document.createElement('h2'),cards=document.createElement('div')
    sec.className='gallery-group';h.textContent=title;cards.className='gallery-cards'
    if(cats.includes('वृत्तपत्रातील कविता'))cards.classList.add('gallery-clippings')
+   if(cats.includes('पुस्तक'))cards.classList.add('gallery-books')
    group.forEach(g=>{
     const btn=document.createElement('button'),im=new Image(),caption=document.createElement('span')
     btn.type='button';im.loading='lazy';im.alt=g.caption;im.src=g.src;caption.textContent=g.caption
@@ -104,7 +105,7 @@ if($('#grid')){
  light.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}
  if(data[Number(location.hash.slice(1))-1])view(list.indexOf(data[Number(location.hash.slice(1))-1]))
  light.onclose=()=>history.replaceState(null,'',location.pathname)
- light.querySelector('.share').onclick=()=>share(new URL('gallery.html#'+(data.indexOf(current)+1),location.href).href)
+ light.querySelector('.share').onclick=()=>share(new URL('#'+(data.indexOf(current)+1),location.href).href)
 }
 function share(url){
  $('#address').value=url;$('#wa').href='https://wa.me/?text='+encodeURIComponent(url);$('#fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)

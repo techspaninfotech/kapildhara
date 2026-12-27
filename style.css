@@ -70,3 +70,5 @@ body,button,small,.row span,.day a{font-family:arrows,ui,sans-serif}
 #light p{margin:.45em 0}
 @media(max-width:700px){.gallery-cards,.gallery-cards.gallery-clippings{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#grid .gallery-cards button{padding:6px;font-size:14px}#grid .gallery-cards img{height:clamp(105px,35vw,220px)}#grid .gallery-clippings img{height:clamp(175px,55vw,320px)}}
 @media(max-width:350px){.gallery-cards,.gallery-cards.gallery-clippings{grid-template-columns:1fr}}
+
+@media(min-width:701px){.gallery-cards.gallery-books{grid-template-columns:repeat(3,minmax(0,1fr))}}
