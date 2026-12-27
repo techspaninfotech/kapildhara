@@ -22,3 +22,6 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);max
 body[data-page=reader] article{padding-top:24px}
 body[data-page=reader].focus main>h1{display:none}
 .verse::selection{background:#efd498;color:#352a25}
+.essay,.imprint{max-width:760px;margin:auto}.essay h2{font-size:clamp(21px,3vw,29px)}.essay aside{font-size:16px;padding:1em;border-block:1px solid var(--line);text-align:left;color:var(--green)}
+.prose{text-align:left;font:calc(clamp(18px,2vw,22px)*var(--zoom))/var(--spacing) book;overflow-wrap:anywhere}.prose blockquote{margin:1.2em 0;padding-left:1em;border-left:2px solid var(--line);color:var(--green)}.sign{text-align:right;color:var(--red)}.imprint{display:grid;grid-template-columns:1fr 1.25fr;max-width:540px;text-align:left;margin:2em auto}.imprint>*{padding:12px 4px;border-bottom:1px solid var(--line);margin:0}.imprint dt{color:var(--green)}
+@media(max-width:1100px){header nav{display:none}.brand{margin-right:auto}}
