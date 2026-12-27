@@ -68,19 +68,31 @@ if($('#num')){
 }
 if($('#grid')){
  const data=JSON.parse($('#images').textContent),light=$('#light'),filter=$('#filter')
+ const sections=[['स्मरणातील क्षण',['स्मरणातील क्षण']],['वृत्तपत्रातील कविता',['वृत्तपत्रातील कविता']],['पुस्तक व व्यक्तिचित्र',['पुस्तक','व्यक्तिचित्र']]]
  let list=[],current
  function view(i){
+  if(!list.length)return
   current=list[(i+list.length)%list.length]
   $('#photo').src=current.src;$('#photo').alt=current.caption
   $('#caption').textContent=[current.caption,current.date,current.location].filter(Boolean).join(' · ')
+  $('#original-photo').href=current.src
   if(!light.open)light.showModal()
  }
  function draw(){
-  list=data.filter(g=>!filter.value||filter.value===g.category).sort((a,c)=>(a.date||'').localeCompare(c.date||''))
+  const selected=data.filter(g=>!filter.value||filter.value===g.category)
+  list=sections.flatMap(([,cats])=>selected.filter(g=>cats.includes(g.category)))
   $('#grid').replaceChildren()
-  list.forEach((g,i)=>{
-   const btn=document.createElement('button'),im=new Image()
-   im.loading='lazy';im.alt=g.caption;im.src=g.src;btn.append(im,g.caption);btn.onclick=()=>view(i);$('#grid').append(btn)
+  sections.forEach(([title,cats])=>{
+   const group=list.filter(g=>cats.includes(g.category));if(!group.length)return
+   const sec=document.createElement('section'),h=document.createElement('h2'),cards=document.createElement('div')
+   sec.className='gallery-group';h.textContent=title;cards.className='gallery-cards'
+   if(cats.includes('वृत्तपत्रातील कविता'))cards.classList.add('gallery-clippings')
+   group.forEach(g=>{
+    const btn=document.createElement('button'),im=new Image(),caption=document.createElement('span')
+    btn.type='button';im.loading='lazy';im.alt=g.caption;im.src=g.src;caption.textContent=g.caption
+    btn.append(im,caption);btn.onclick=()=>view(list.indexOf(g));cards.append(btn)
+   })
+   sec.append(h,cards);$('#grid').append(sec)
   })
  }
  filter.onchange=draw;draw()
