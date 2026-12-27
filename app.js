@@ -24,7 +24,7 @@ if($('#order')){
   let count=0
   const sorted=$('#order').selectedIndex?[...rows].sort((a,c)=>a.dataset.title.localeCompare(c.dataset.title,'mr')):rows
   for(const a of sorted){
-   a.hidden=(key==='saved'&&!saved.includes(a.getAttribute('href').split('.')[0]))||!(a.textContent+' '+a.dataset.search).toLowerCase().normalize().includes(q)
+   a.hidden=(key==='saved'&&!saved.includes(a.getAttribute('href').split('.')[0]))||!(a.textContent+' '+a.dataset.search).toLowerCase().normalize().replace(/\s+/g,' ').includes(q.replace(/\s+/g,' '))
    if(!a.hidden)count++
    $('.list').append(a)
   }
@@ -48,47 +48,26 @@ function zoom(delta){
  store.zoom=z;b.style.setProperty('--zoom',z)
 }
 zoom(0);click('minus',()=>zoom(-.2));click('plus',()=>zoom(.2))
-// Widen only blank horizontal gutters between ink bands. Never resample letters.
-function space(img){
- if(!img.naturalWidth)return
- const c=img.nextElementSibling?.tagName==='CANVAS'?img.nextElementSibling:document.createElement('canvas')
- img.after(c)
- const gap=Number(store.gap||0)
- c.hidden=false;img.hidden=true
- const w=c.width=img.naturalWidth,h=c.height=img.naturalHeight,x=c.getContext('2d',{willReadFrequently:true})
- x.drawImage(img,0,0)
- let pixels;try{pixels=x.getImageData(0,0,w,h).data}catch{img.hidden=false;c.hidden=true;return}
- const cuts=[0]
- let last=-1,first=h,left=w,right=0
- for(let y=0;y<h;y++){
-  let j=y*w*4,end=j+w*4
-  while(j<end&&pixels[j]>190)j+=4
-  if(j<end){
-   first=Math.min(first,y);left=Math.min(left,w-(end-j)/4)
-   let k=end-4
-   while(k>j&&pixels[k]>190)k-=4
-   right=Math.max(right,w-(end-k)/4)
-   if(last>=0&&y-last>5)cuts.push(Math.floor((last+y)/2));last=y}
- }
- // Trim outer whitespace only. Leave a margin and retain all printed matter.
- if(last<first){c.hidden=true;img.hidden=false;return}
- left=Math.max(0,left-36)
- cuts[0]=Math.max(0,first-36)
- cuts.push(Math.min(h,last+37))
- c.width=Math.min(w,right+37)-left
- c.height=cuts.at(-1)-cuts[0]+(cuts.length-2)*gap;x.fillStyle='white';x.fillRect(0,0,w,c.height)
- cuts.slice(1).forEach((y,i)=>x.drawImage(img,left,cuts[i],c.width,y-cuts[i],0,cuts[i]-cuts[0]+gap*i,c.width,y-cuts[i]))
- c.setAttribute('aria-label',img.alt)
-}
 function spacing(){
- b.style.setProperty('--spacing',1.7+Number(store.gap||0)/25)
- all('.scan').forEach(im=>{im.onload=()=>space(im);space(im)})
+ b.style.setProperty('--spacing',1.75+Number(store.gap||0)/25)
 }
-spacing();click('gap',()=>{store.gap=cycle([0,12,24],Number(store.gap||0));spacing()})
+spacing()
+click('gap',()=>{store.gap=cycle([0,12,24],Number(store.gap||0));spacing()})
 if($('#num')){
- const n=$('#num'),leaf=$('#leaf')
- function turn(i){n.selectedIndex=Math.max(0,Math.min(n.length-1,i));leaf.src=leaf.dataset.path+n.value+'.webp';$('#back').disabled=!n.selectedIndex;$('#forward').disabled=n.selectedIndex===n.length-1;$('.viewport').scrollLeft=0}
- n.onchange=()=>turn(n.selectedIndex);click('forward',()=>turn(n.selectedIndex+1));click('back',()=>turn(n.selectedIndex-1));turn(0)
+ const n=$('#num')
+ function turn(i){
+  n.selectedIndex=Math.max(0,Math.min(n.length-1,i))
+  all('article').forEach(a=>a.hidden=a.id!==n.value)
+  store.last=n.value
+  $('#back').disabled=!n.selectedIndex
+  $('#forward').disabled=n.selectedIndex===n.length-1
+  history.replaceState(null,'','#'+n.value)
+  scrollTo(0,0)
+ }
+ n.onchange=()=>turn(n.selectedIndex)
+ click('forward',()=>turn(n.selectedIndex+1))
+ click('back',()=>turn(n.selectedIndex-1))
+ turn([...n.options].findIndex(option=>option.value===location.hash.slice(1)))
 }
 if($('#grid')){
  const data=JSON.parse($('#images').textContent),light=$('#light'),filter=$('#filter')

@@ -14,3 +14,11 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);max
 @media(max-width:700px){.hero,.bio{flex-direction:column;text-align:center}.hero{padding:40px 0;gap:20px}.book{width:min(58%,225px)}.hero h1{font-size:clamp(55px,15vw,80px)}.hero:before,.hero:after{width:27%}.tools button{padding:7px 9px}header{gap:6px}.brand{font-size:24px}.sub a{margin:0 7px}#grid{columns:1}.row{gap:12px}.row span{font-size:19px}.bottom{font-size:16px}.paper{width:calc(100% * var(--zoom))}}
 @media(prefers-reduced-motion:reduce){#drawer{animation:none}}
 #resume:empty{display:none}button svg{vertical-align:middle}.row svg{flex-shrink:0}.verse{padding:0 12px}.paper details{margin-top:30px}.paper details img{width:100%}.share svg{display:block;margin:auto}
+.verse{white-space:pre-wrap;max-width:100%;width:fit-content;overflow-wrap:anywhere;word-break:normal;font-size:calc(clamp(18px,2.1vw,24px) * var(--zoom));line-height:var(--spacing);text-align:left;padding:0 .3em;margin:1.6em auto;tab-size:4}
+.reading,.chooser+article{max-width:850px;margin:auto}
+.chooser{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:1em}
+.chooser select{max-width:min(60vw,420px);min-width:0}
+.chooser button:disabled{opacity:.4;cursor:default}
+body[data-page=reader] article{padding-top:24px}
+body[data-page=reader].focus main>h1{display:none}
+.verse::selection{background:#efd498;color:#352a25}
