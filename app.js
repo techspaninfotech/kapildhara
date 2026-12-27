@@ -14,9 +14,6 @@ all('a[href="'+key+'.html"]').forEach(a=>a.setAttribute('aria-current','page'))
 const update=()=>{$('progress').value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}
 addEventListener('scroll',update)
 let saved=JSON.parse(store.saved||'[]')
-if($('#resume')&&store.last&&/^p\d+$/.test(store.last)){
- $('#resume').href=store.last+'.html';$('#resume').textContent='पुढे वाचा →'
-}
 if($('#order')){
  const rows=all('.row'),search=$('input[type=search]')
  function filter(){
