@@ -105,3 +105,30 @@ function share(url){
  $('#send').showModal()
 }
 all('.share').forEach(btn=>btn.onclick??=()=>share(location.href))
+function setupRecording(){
+ const verse=$(key==='reader'?'#p71 .verse':'article .verse')
+ if(!verse || !['p71','reader'].includes(key))return
+ const panel=document.createElement('div')
+ panel.className='recording'
+ panel.innerHTML='<div>ध्वनिमुद्रण · नितीनकुमार चव्हाण</div><audio controls preload="none" aria-label="सदगुरुची आठवण" src="assets/audio/sadguru.mp3"></audio><button hidden>▶ कविता ऐका</button><div role="status"></div>'
+ verse.before(panel)
+ const audio=panel.querySelector('audio'),start=panel.querySelector('button')
+ const active=()=>!verse.closest('article').hidden
+ function play(){
+  audio.play().catch(error=>{
+   if(active() && error.name!=='AbortError')start.hidden=false
+  })
+ }
+ function stop(){
+  audio.pause()
+  audio.currentTime=0
+ }
+ start.onclick=play
+ audio.onplay=()=>{start.hidden=true}
+ audio.onerror=()=>{panel.lastChild.textContent='ऑडिओ सुरू झाला नाही. कृपया पुन्हा प्रयत्न करा.'}
+ if(key==='reader')new MutationObserver(()=>active()?play():stop()).observe(verse.closest('article'),{attributes:true,attributeFilter:['hidden']})
+ if(active())play()
+ addEventListener('pagehide',stop)
+ addEventListener('pageshow',e=>{if(e.persisted&&active())play()})
+}
+setupRecording()
